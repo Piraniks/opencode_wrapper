@@ -57,6 +57,8 @@
     { "action": "shell", "resource": "command*", "effect": "deny" },
 
     { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "diff *", "effect": "allow" },
+    { "action": "shell", "resource": "printf *", "effect": "allow" },
     { "action": "shell", "resource": "echo *", "effect": "allow" },
     { "action": "shell", "resource": "pwd", "effect": "allow" },
     { "action": "shell", "resource": "cd *", "effect": "allow" },
