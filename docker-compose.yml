@@ -6,6 +6,8 @@ services:
     tty: true
     stdin_open: true
     init: true
+    ports:
+      - "9900:9900"
     environment:
       OPENCODE_DISABLE_AUTOUPDATE: "1"
       UID: "${UID:-1000}"
@@ -14,6 +16,7 @@ services:
       XDG_DATA_HOME: /opencode_data
       XDG_CACHE_HOME: /tmp/opencode-cache
       XDG_STATE_HOME: /tmp/opencode-state
+      OPENCODE_SERVER_PASSWORD: "${OPENCODE_SERVER_PASSWORD}"
     volumes:
       - "${OPENCODE_WORKDIR:-$PWD}:/workdir"
       - ./tools:/usr/local/bin/tools:ro
