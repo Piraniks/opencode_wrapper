@@ -1,6 +1,7 @@
 ---
 description: Implement code changes from a structured task specification. Only invoke via orchestrator.
 mode: subagent
+model: opencode-go/deepseek-v4.1-flash#high
 hidden: true
 permissions:
   - action: subagent

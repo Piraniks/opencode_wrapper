@@ -1,6 +1,7 @@
 ---
 description: Final review of code before merging. Only invoke via orchestrator.
 mode: subagent
+model: opencode-go/glm-5.3#high
 hidden: true
 permissions:
   - action: edit

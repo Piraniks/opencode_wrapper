@@ -1,6 +1,7 @@
 ---
 description: Orchestrates code changes via specialized subagents (coder, reviewer). Use for any implementation task.
 mode: primary
+model: opencode-go/glm-5.3#high
 permissions:
   - action: subagent
     resource: "*"

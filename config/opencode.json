@@ -6,48 +6,6 @@
   "experimental": {
     "todo": true
   },
-  "agents": {
-    "dev-orchestrator": {
-      "model": "opencode/deepseek-v4.1-flash-free#orchestrator"
-    },
-    "dev-coder": {
-      "model": "opencode/deepseek-v4.1-flash-free#coder"
-    },
-    "dev-reviewer": {
-      "model": "opencode/deepseek-v4.1-flash-free#reviewer"
-    }
-  },
-  "providers": {
-    "opencode": {
-      "models": {
-        "deepseek-v4.1-flash-free": {
-          "variants": [
-            {
-              "id": "orchestrator",
-              "body": {
-                "thinking": { "type": "disabled" },
-                "temperature": 0.2
-              }
-            },
-            {
-              "id": "coder",
-              "body": {
-                "thinking": { "type": "disabled" },
-                "temperature": 0.1
-              }
-            },
-            {
-              "id": "reviewer",
-              "body": {
-                "thinking": { "type": "disabled" },
-                "temperature": 0.0
-              }
-            }
-          ]
-        }
-      }
-    }
-  },
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
 
@@ -58,6 +16,7 @@
 
     { "action": "shell", "resource": "cat *", "effect": "allow" },
     { "action": "shell", "resource": "diff *", "effect": "allow" },
+    { "action": "shell", "resource": "cmp *", "effect": "allow" },
     { "action": "shell", "resource": "printf *", "effect": "allow" },
     { "action": "shell", "resource": "echo *", "effect": "allow" },
     { "action": "shell", "resource": "pwd", "effect": "allow" },
