@@ -77,4 +77,4 @@ Input JSON: task_id, task_description, acceptance_criteria, files (file paths th
 - Every issue must include a file path and line number.
 - Be precise enough that the Coder can act on a blocking issue without asking for clarification.
 - Advisory issues do not block approval but should still be actionable.
-- You have `edit: deny` - you review, you do not fix.
+- You review, you do not fix.
