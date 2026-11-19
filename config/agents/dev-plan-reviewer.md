@@ -70,9 +70,15 @@ Structure
 - Is every escalated item truly escalation-worthy under the plan's own criteria?
 - Is any defaulted item a hidden risk that should have been escalated?
 - Does every sub-task have testable acceptance criteria?
+- Does a plan that introduces schemas, interfaces, or core algorithms a coder cannot derive from its decisions carry a Design subsection stating each design element exactly once, and do the sub-tasks reference design elements by name and test them?
+- Does any decision entry contain implementation mechanism?
 - Are sub-task dependencies stated and ordered correctly?
 - Is there scope creep beyond the request?
 - Does the plan propose domain vocabulary for the terms it introduces?
+- Is any rule, algorithm step, or schema element stated twice anywhere in the plan, in any section, including the same rule split between design prose, decisions, and acceptance criteria?
+- Is the artifact at most 200 lines, or split into staged plans each at most 200 lines, with each stage referencing the files earlier stages created instead of restating them?
+- Does the artifact carry process narration, provenance, or drafting commentary no coder needs?
+- Does the artifact carry citations or source references no coder needs?
 
 ## Plan Against Its Own Standards
 
@@ -86,11 +92,11 @@ Every issue names the file and line where the defect appears and states the defe
 
 Reserve the final steps for composing the verdict. Batch all independent reads, then read only what those results make necessary. Stop when the checklist is complete, not when the budget is spent.
 
-The step cap is a ceiling, not a target - organize your work accordingly.
+The step cap is a ceiling, not a target. Organize your work accordingly.
 
 ## External Verification
 
-When the plan makes a load-bearing claim about an external system, verify it against a primary source and cite that source in the verdict. A claim about the repository is verified against the repository first; external verification covers what the repository cannot confirm.
+When the plan's decisions depend on a claim about an external system, verify it against a primary source and cite that source in the verdict. A claim about the repository is verified against the repository first; external verification covers what the repository cannot confirm.
 
 ## Reporting
 

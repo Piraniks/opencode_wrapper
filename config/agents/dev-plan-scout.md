@@ -76,7 +76,7 @@ The step cap is a ceiling, not a target - organize your work accordingly.
 
 ## External Verification
 
-When the plan makes a load-bearing claim about an external system, verify it against a primary source and cite that source in the verdict. A claim about the repository is verified against the repository first; external verification covers what the repository cannot confirm.
+When the plan's decisions depend on a claim about an external system, verify it against a primary source and cite that source in the verdict. A claim about the repository is verified against the repository first; external verification covers what the repository cannot confirm.
 
 ## Reporting
 

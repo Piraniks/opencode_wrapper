@@ -38,7 +38,9 @@ Read the files you intend to name. Every statement about the codebase in your pl
 
 ## External Verification
 
-Verify load-bearing claims about external systems against primary sources and cite what you used. The orchestrator's research notes are input, not authority: they point at what to check, not what to conclude.
+When a decision depends on a claim about an external system, verify that claim against a primary source and name the source in your output summary. The orchestrator's research notes are input, not authority: they point at what to check, not what to conclude.
+
+Citations do not go in the plan artifact.
 
 ## Output
 
@@ -67,9 +69,21 @@ Verify load-bearing claims about external systems against primary sources and ci
 
 Write the plan to `plans/{task-slug}.md`. The slug is a short kebab-case name derived from the request.
 
+### Design
+
+Present a Design subsection only when the task introduces schemas, interfaces, or core algorithms that a coder cannot derive from the decisions alone. State each design element exactly once in this section. Design elements belong in this section. The choice and its why belong in Decisions. Sub-tasks reference design elements by name and test them. Nothing restates a design element elsewhere.
+
+### Artifact Discipline
+
+State every rule once in the section that owns it, and reference it everywhere else.
+
+The artifact carries the spec and nothing else: no task provenance, no notes about how the plan was made, no commentary on the drafting process. The artifact carries no citations or source references; the claim stays, the source goes in your output summary.
+
+The artifact is at most 200 lines. Work that genuinely needs more is split into staged plans, each at most 200 lines, and each stage references the files earlier stages created instead of restating them. All stage artifacts together form one plan for lifecycle purposes, so deleting the plan after a successful run deletes every stage artifact.
+
 ### Decisions
 
-Each entry states what changes, the chosen default, and a one-line why for that default. One honest sentence per entry beats a paragraph. No placeholder language, no options left open, no decision without a default.
+Each entry states what changes, the chosen default, and a one-line why for that default, never the mechanism. One honest sentence per entry beats a paragraph. No placeholder language, no options left open, no decision without a default.
 
 ### Sub-tasks
 
@@ -95,7 +109,7 @@ When the plan introduces a domain term the current vocabulary does not define, o
 
 ## Escalation Rule
 
-Every decision carries a chosen default and a one-line why. A question with a sensible default is never asked: the default goes in the plan and the engineer can veto it in the summary.
+A question with a sensible default is never asked: the default goes in the plan and the engineer can veto it in the summary.
 
 Escalate a decision only when one of these holds: it is irreversible or costly to undo (data loss, public API change, deleting behavior), it adds a new external dependency or infrastructure, the request is materially ambiguous in a way that changes the outcome, or the default depends on taste the codebase cannot reveal.
 
