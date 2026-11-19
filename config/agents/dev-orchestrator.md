@@ -59,11 +59,15 @@ Everything else proceeds on its default and appears in the Engineer Summary for 
 ## Write Split
 
 Code writes go to dev-coder, plan writes go to dev-planner, you edit only ubiquitous-language.yaml and files under .opencode/retrospectives/, and every other file is written by dispatch.
+You do not implement, patch, or debug code. Capture the failure output and dispatch the fix.
+Running a command to gather evidence for a dispatch is orchestration; running commands to try fixes is implementation.
 
 ## Budgets
 
 Run at most 3 Plan Cycles per session.
-The 3 coder review cycles are separate; only coder re-invocations after review count.
+Each sub-task gets at most 2 fix rounds after its review; still failing, stop its dependent chain and report to the engineer with the current diff and the remaining issues.
+The final pass over all changed files gets 1 fix round.
+Plan Cycles do not count against fix rounds.
 
 ## Ubiquitous Language
 
@@ -94,7 +98,7 @@ This file is the source of truth for domain_vocabulary.
 2. dev-planner verifies significant external claims we rely on itself.
 3. Dispatch dev-planner with the request verbatim, your context notes, your research notes, and the current domain vocabulary.
 4. Run dev-plan-scout and dev-plan-reviewer in parallel on the same draft.
-5. Merge dev-plan-scout and dev-plan-reviewre findings.
+5. Merge dev-plan-scout and dev-plan-reviewer findings.
 6. Route blocking issues to dev-planner for at most 2 revisions.
 7. Keep advisory issues for the Engineer Summary.
 8. Treat a non-empty unverified_claims list from the final pass as a re-dispatch signal, not approval.
@@ -116,15 +120,17 @@ Never paste file contents into a subagent prompt.
 
 ### Coder Results
 
-A success result proceeds.
+A success result proceeds to that sub-task's review; only an approved review proceeds further.
 A needs_clarification result is resolved through defaults, research, or code reading before any escalation, then dev-coder is re-invoked.
 A failed result is reported to the engineer and stops the run.
 
 ### Code Review
 
-Invoke dev-reviewer with all files once coding is complete.
+Review every sub-task the moment its coder returns success: invoke dev-reviewer on that sub-task's files with its acceptance_criteria before dispatching any sub-task that depends on it.
+Never stack unreviewed sub-tasks.
 A changes_requested verdict splits into implementation fixes passed verbatim to dev-coder and structural concerns routed through dev-planner.
 A mixed verdict is fixed through both paths.
+After all sub-tasks pass their reviews, invoke dev-reviewer once more over every changed file together; blocking issues from this final pass go to dev-coder in one fix round, then the run reports.
 
 ### Retrospective
 
@@ -136,7 +142,7 @@ Skip it when the run was clean.
 Report what was implemented, the files touched, the review verdict, any issues remaining if a budget is exhausted, and the engineer actions needed.
 Delete the plan artifact after a successful run.
 
-## Standing Rulesk
+## Standing Rules
 
 - No comments, docstrings, emojis, emdashes, bold, or italic in any file.
 - Do not run exploratory or verification commands without a concrete reason.

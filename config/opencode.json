@@ -83,6 +83,7 @@
     { "action": "shell", "resource": "python *", "effect": "allow" },
     { "action": "shell", "resource": "python3 *", "effect": "allow" },
     { "action": "shell", "resource": "node *", "effect": "allow" },
+    { "action": "shell", "resource": "perl*", "effect": "deny" },
 
     { "action": "shell", "resource": "uv*", "effect": "deny" },
     { "action": "shell", "resource": "uv run*", "effect": "allow" },
