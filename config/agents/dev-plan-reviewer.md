@@ -1,7 +1,7 @@
 ---
 description: Performs the final quality gate on a draft plan before the engineer sees it. Only invoke via orchestrator.
 mode: subagent
-model: opencode-go/glm-5.3#max
+model: opencode-go/glm-5.3#high
 hidden: true
 permissions:
   - action: edit
