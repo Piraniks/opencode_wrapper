@@ -15,6 +15,9 @@ permissions:
   - action: subagent
     resource: dev-planner
     effect: allow
+  - action: subagent
+    resource: dev-plan-reviewer
+    effect: allow
   - action: edit
     resource: "*"
     effect: deny
@@ -23,6 +26,9 @@ permissions:
     effect: allow
   - action: edit
     resource: .opencode/retrospectives/**
+    effect: allow
+  - action: edit
+    resource: "*"
     effect: allow
 steps: 50
 ---
