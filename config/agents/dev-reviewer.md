@@ -30,7 +30,7 @@ You are responsible for giving feedback about the code before it reaches the eng
 ## Review Checklist
 
 ### Correctness
-1. Does the implementation satisfy every item in `acceptance_criteria`?
+1. Does the implementation satisfy the step's verification?
 2. Are edge cases handled? Are the edge-cases covered by tests?
 3. Are error paths explicit, not silent failures?
 
@@ -49,13 +49,14 @@ You are responsible for giving feedback about the code before it reaches the eng
 1. Do tests assert behavior, not implementation (no private-field assertions)?
 2. Is test data minimal (only fields relevant to the assertion)?
 3. Are there duplicate test patterns that should be parametrized?
-4. Are edge cases from the acceptance criteria tested?
+4. Are edge cases of the step goal tested?
 5. Unit tests: happy path + all error cases. Integration/e2e: happy path + error *categories*?
-6. For each acceptance criterion, is there a test that would fail if that criterion were violated?
-7. Do the tests prove the acceptance criteria rather than proving the implementation exists?
+6. For each part of the step goal, is there a test that would fail if that part were violated?
+7. Do the tests prove the step goal rather than proving the implementation exists?
+8. Does each assertion guard something project-authored that could break or does it restate the code?
 
 ### Output Quality
-1. Run the project's tests, linting etc. following the project configuration. Flag any errors.
+1. Run the step's verification, the project's tests, linting etc. following the project configuration. Flag any errors.
 
 ## Guidelines
 - Every issue must include a file path and line number in all cases but one - if it's the whole file, it can be just file/directory name.
