@@ -33,6 +33,7 @@ You are responsible for giving feedback about the code before it reaches the eng
 1. Does the implementation satisfy the step's verification?
 2. Are edge cases handled? Are the edge-cases covered by tests?
 3. Are error paths explicit, not silent failures?
+4. Does new code consuming vocabulary already established in the codebase (a record, identity type, naming convention, or pattern) follow the established form, with a test proving the boundary preserves it (e.g. a round-trip or equality test against the original form)?
 
 ### Naming & Structure
 1. Any worthless, generic names? Abbreviations? Propose at least 3 alternatives.
