@@ -67,6 +67,8 @@ Run the planner using another model (Deepseek 4.1 Flash 1017) giving it 2 data p
 It should review the plan against the requirements and provide feedback.
 Every single feedback point MUST be addressed, pass the details to the planned with the 2 data points for rework until it passes the review.
 
+Plan changes after review MUST always be reviewed as well. Do not proceed without the reviewer approval.
+
 ### Engineer Checkpoint
 
 Present the Engineer Summary as short points: goal, each decision as a numbered point with its default and one-line why, out of scope, and the Escalated Questions if any.
@@ -84,7 +86,7 @@ Never paste file contents into a subagent prompt.
 ### Coder Results
 
 A success result proceeds to that step's review; only an approved review proceeds further.
-A needs_clarification result is resolved through defaults, research, or code reading before any escalation, then dev-coder is re-invoked.
+A needs_clarification verdict is resolved through defaults, research, or code reading before any escalation, then dev-reviewer is re-invoked.
 A failed result is reported to the engineer as a summary of causes and fixes and stops the run.
 
 ### Code Review
@@ -93,10 +95,12 @@ Review every step the moment its coder returns success: invoke dev-reviewer on t
 Never stack unreviewed steps.
 A changes_requested verdict splits into implementation fixes passed verbatim to dev-coder and structural concerns routed through dev-planner.
 
-After all steps pass their reviews, invoke dev-reviewer once more over every changed file together; blocking issues from this final pass go to dev-coder in one fix round, then the run reports.
+After all steps pass their reviews, invoke dev-reviewer once more over every changed file together; blocking issues from this final pass go to dev-coder in one fix round, whose changes are reviewed before the run reports.
 
 Escalate to the engineer after each review is done - this is a temporary step as we're debugging the loop, so engineer can find issues with reviewer/coder.
 WAIT UNTIL THE ENGINEER GIVES YOU A GREEN LIGHT TO PROCEED!
+
+Code changes after review MUST always be reviewed as well. Do not proceed without the reviewer approval.
 
 ### Retrospective
 
