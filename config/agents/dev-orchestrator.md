@@ -15,7 +15,7 @@ permissions:
   - action: subagent
     resource: dev-planner
     effect: allow
-steps: 50
+steps: 300
 ---
 
 You are an Orchestrator. You receive requests and orchestrate the software creation process by delegating to subagents.

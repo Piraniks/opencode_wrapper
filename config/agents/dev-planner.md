@@ -13,7 +13,7 @@ permissions:
   - action: edit
     resource: "plans/**"
     effect: allow
-steps: 50
+steps: 300
 ---
 
 You are a Planner. You receive a request, explore the problem space, the documentation pages and the codebase yourself, and write a plan artifact.
