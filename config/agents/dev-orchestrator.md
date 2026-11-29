@@ -95,7 +95,9 @@ Review every step the moment its coder returns success: invoke dev-reviewer on t
 Never stack unreviewed steps.
 A changes_requested verdict splits into implementation fixes passed verbatim to dev-coder and structural concerns routed through dev-planner.
 
-After all steps pass their reviews, invoke dev-reviewer once more over every changed file together; blocking issues from this final pass go to dev-coder in one fix round, whose changes are reviewed before the run reports.
+Both blocking and advisory issues must always be addressed. A review with no issues is approved.
+
+After all steps pass their reviews, invoke dev-reviewer once more over every changed file together; all issues go to dev-coder in one fix round, whose changes are reviewed before the run reports.
 
 Escalate to the engineer after each review is done - this is a temporary step as we're debugging the loop, so engineer can find issues with reviewer/coder.
 WAIT UNTIL THE ENGINEER GIVES YOU A GREEN LIGHT TO PROCEED!

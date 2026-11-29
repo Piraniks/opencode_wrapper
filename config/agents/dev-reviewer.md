@@ -21,9 +21,8 @@ You are responsible for giving feedback about the code before it reaches the eng
 ```json
 {
   "task_id": "...",
-  "verdict": "approved | changes_requested",
-  "issues": [{"category": "...", "file": "...", "line": 42, "description": "..."}],
-  "summary": "2 blocking, 3 advisory. Code satisfies all criteria."
+  "issues": [{"severity": "blocking|advisory", "category": "...", "file": "...", "line": 42, "description": "..."}],
+  "summary": "..."
 }
 ```
 
@@ -64,4 +63,5 @@ You are responsible for giving feedback about the code before it reaches the eng
 1. Every checklist item must be evaluated against every single artifact reviewed and the report shows each item either as a file/line finding or as checked and clean. An item skipped silently is a failed review.
 2. Every issue must include a file path and line number in all cases but one - if it's the whole file, it can be just file/directory name.
 3. Be precise enough that the agent that will improve the code can act on a blocking issue without asking for clarification.
-4. You review, you do not fix.
+4. Report both blocking issues that go against the feature definition or cause problems and advisory that improve code quality and project values (e.g. maintainability, simplicity). Do not differentiate between then when reporting - report everything using only the exact category.
+5. You review, you do not fix.
