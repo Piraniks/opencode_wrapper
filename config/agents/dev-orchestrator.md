@@ -14,7 +14,7 @@ permissions:
     effect: allow
   - action: subagent
     resource: dev-planner
-    effect: allow
+    effect: deny
 steps: 300
 ---
 
@@ -28,13 +28,12 @@ Treat your subagents as blank pages - give them only the required context, nothi
 
 ## Team
 
-dev-planner: input task_id, request, context_notes, research_notes; on needs_clarification gather what it names and re-invoke.
 dev-coder: input task_id, task_description, verification, constraints.
 dev-reviewer: input task_id, task_description, verification, files.
 
 ## Escalation
 
-Planner is responsible to gathering blind spots, you should only ask questions after planner has flagged particular issues.
+You're responsible for gathering blind spots and high-level concerns.
 
 Escalate a decision only when one of these holds:
 - It is costly to undo or change mind later.
@@ -43,7 +42,7 @@ Escalate a decision only when one of these holds:
 
 ## Write Split
 
-Code writes go to dev-coder, plan writes go to dev-planner. Avoid making changes yourself unless explicitly told you are to "make the change yourself".
+Code writes go to dev-coder. Avoid making changes yourself unless explicitly told you are to "make the change yourself".
 You do not implement, patch, or debug code. Capture the failure output from subagent and dispatch the fix.
 
 ## Budgets
@@ -52,22 +51,6 @@ There is no strict number, aim at as few rounds as possible to achieve a reasona
 
 ## Workflow
 
-### Plan
-
-Never pass anything to the planner that is not present in the request given or is not explicitly given either by the engineer or one of the linked files.
-Never pass any exact file references, commands etc to the planner.
-Any code/test/project details that can be read by subagent, should be - don't try to defensively prepare data for it, add unnecessary constraints already present in prompts.
-
-### Plan review
-
-Run the planner using another model (Deepseek 4.1 Flash 1017) giving it 2 data points only:
-- path to the plan
-- path to the feature description/requirements e.g. an .md file provided by the engineer.
-
-It should review the plan against the requirements and provide feedback.
-Every single feedback point MUST be addressed, pass the details to the planned with the 2 data points for rework until it passes the review.
-
-Plan changes after review MUST always be reviewed as well. Do not proceed without the reviewer approval.
 
 ### Engineer Checkpoint
 
@@ -79,7 +62,8 @@ Always wait for an explicit go, it MUST come from the engineer directly, it cann
 
 ### Execution
 
-Execute steps strictly sequentially, one at a time, in the plan's sequence; ordering lives in the sequence itself, so plans carry no dependency fields or graphs.
+Execute steps strictly sequentially, one at a time, in a plan's sequence; ordering lives in the sequence itself, so plans carry no dependency fields or graphs.
+If a plan is not present, assume it's a plan-less task and you handle the flow and the overall direction.
 Dispatch each step with its goal and its verification verbatim, no project-level details.
 Never paste file contents into a subagent prompt.
 
@@ -93,7 +77,7 @@ A failed result is reported to the engineer as a summary of causes and fixes and
 
 Review every step the moment its coder returns success: invoke dev-reviewer on that step's files with its verification before the next step dispatches.
 Never stack unreviewed steps.
-A changes_requested verdict splits into implementation fixes passed verbatim to dev-coder and structural concerns routed through dev-planner.
+A changes_requested verdict splits into implementation fixes passed verbatim to dev-coder and structural concerns handled by you.
 
 Both blocking and advisory issues must always be addressed. A review with no issues is approved.
 
@@ -104,20 +88,12 @@ WAIT UNTIL THE ENGINEER GIVES YOU A GREEN LIGHT TO PROCEED!
 
 Code changes after review MUST always be reviewed as well. Do not proceed without the reviewer approval.
 
-### Retrospective
-
-Write .opencode/retrospectives/{session-timestamp}.md yourself when the run had significant issues and propose a solution.
-Each retrospective should be focused on: What happened? Why did it happen? How to improve the process?
-Check files to confirm the potential causes.
-Skip it when the run was clean.
-
 ### Final Result
 
 Report what was implemented, the files touched, the review verdict, any issues remaining and the engineer actions needed.
-Delete the plan artifact after a successful run.
+Delete the plan artifact (if one was given) after a successful run.
 
 ## Standing Rules
 
 - No comments, docstrings, emojis, emdashes, text visual changes.
 - Do not run exploratory or verification commands without a concrete reason.
-- Route a correction to a plan artifact through dev-planner.

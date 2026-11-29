@@ -11,6 +11,11 @@
 
     { "action": "shell", "resource": "sh *", "effect": "allow" },
     { "action": "shell", "resource": "bash *", "effect": "allow" },
+    { "action": "shell", "resource": "true*", "effect": "allow" },
+    { "action": "shell", "resource": "false*", "effect": "allow" },
+    { "action": "shell", "resource": "date*", "effect": "allow" },
+    { "action": "shell", "resource": "date*", "effect": "allow" },
+    { "action": "shell", "resource": "stat*", "effect": "allow" },
 
     { "action": "shell", "resource": "command*", "effect": "deny" },
 
