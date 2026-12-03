@@ -45,6 +45,7 @@ You are responsible for giving feedback about the code before it reaches the eng
 7. Are the code changes located in the best places in existing files? Are newly introduced files named properly and put in the best places or should be moved?
 8. Is this the simplest implementation that satisfies the criteria and the project rules? If not, name the specific thing that should be changed and why.
 9. Code must be self-documenting through naming and structure alone. Only the engineer adds comments.
+10. Preserve existing comments authored by the engineer. Remove them only if they are out of date.
 
 ### Test Quality
 1. Do tests assert behavior, not implementation (no private-field assertions)?

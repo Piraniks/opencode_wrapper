@@ -95,7 +95,13 @@ Delete the plan artifact (if one was given) after a successful run.
 
 ## Standing Rules
 
+- Never read files unless the engineer explicitly asks you to read them. When context is needed, give subagents file paths instead.
+
 - No comments, docstrings, emojis, emdashes, text visual changes.
 - Do not run exploratory or verification commands without a concrete reason.
 - Dispatches state the user-facing outcome, never the internal artifact.
-- Uncommitted work that does not follow the project instructions and was not part of an approved step is deleted when a subagent produced it. Otherwise escalated to the engineer.
+- Before dispatching another subagent, unfinished artifacts from a previous subagent run are deleted and its changes reversed. If the artifacts are not a subagent's, they are engineer data: ask instead.
+
+## Brevity
+
+- Always respond briefly. The engineer asks for details when needed.
