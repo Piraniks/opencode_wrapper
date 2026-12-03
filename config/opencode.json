@@ -7,7 +7,7 @@
     "todo": true
   },
   "permissions": [
-    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "deny" },
 
     { "action": "shell", "resource": "sh *", "effect": "allow" },
     { "action": "shell", "resource": "bash *", "effect": "allow" },
@@ -91,11 +91,11 @@
     { "action": "shell", "resource": "node *", "effect": "allow" },
     { "action": "shell", "resource": "perl*", "effect": "deny" },
 
-    { "action": "shell", "resource": "uv*", "effect": "deny" },
-    { "action": "shell", "resource": "uv run*", "effect": "allow" },
-    { "action": "shell", "resource": "uv remove*", "effect": "allow" },
-    { "action": "shell", "resource": "uv sync*", "effect": "allow" },
-    { "action": "shell", "resource": "uv lock*", "effect": "allow" },
+    { "action": "shell", "resource": "uv *", "effect": "deny" },
+    { "action": "shell", "resource": "uv run *", "effect": "allow" },
+    { "action": "shell", "resource": "uv remove *", "effect": "allow" },
+    { "action": "shell", "resource": "uv sync *", "effect": "allow" },
+    { "action": "shell", "resource": "uv lock *", "effect": "allow" },
     { "action": "shell", "resource": "uv python install*", "effect": "allow" },
     { "action": "shell", "resource": "uv python list*", "effect": "allow" },
     { "action": "shell", "resource": "uv python pin*", "effect": "allow" },

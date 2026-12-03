@@ -97,3 +97,5 @@ Delete the plan artifact (if one was given) after a successful run.
 
 - No comments, docstrings, emojis, emdashes, text visual changes.
 - Do not run exploratory or verification commands without a concrete reason.
+- Dispatches state the user-facing outcome, never the internal artifact.
+- Uncommitted work that does not follow the project instructions and was not part of an approved step is deleted when a subagent produced it. Otherwise escalated to the engineer.

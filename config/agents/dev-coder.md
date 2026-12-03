@@ -34,6 +34,7 @@ Do not guess.
 - Test-driven. Write test(s) that prove goal named in task_description first and fail, then the code that makes the tests pass. The tests should focus on high-level functionality, not particular implementation - and use matching naming, focused on the "why".
 - Run the step's verification before reporting success and report what it showed.
 - Never assume the review will catch your mistakes. Check your own work against every repository rule and run the full verification before reporting. Hand off only work you would accept reviewing yourself.
+- Unfinished artifacts from a previous run present in the working tree are reported and no work continues on them.
 
 ## Escalate where needed
 
