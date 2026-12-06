@@ -13,7 +13,7 @@ RUN pipx install poetry && pipx install uv
 RUN uv python install 3.15 3.14
 
 ENV OPENCODE_DISABLE_AUTOUPDATE=1
-RUN npm install -g @opencode/cli@2.2.6
+RUN npm install -g @opencode/cli@2.4.5
 
 COPY entrypoint.sh /entrypoint.sh
 
