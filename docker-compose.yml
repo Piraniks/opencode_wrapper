@@ -16,11 +16,10 @@ services:
       XDG_DATA_HOME: /opencode_data
       XDG_CACHE_HOME: /tmp/opencode-cache
       XDG_STATE_HOME: /tmp/opencode-state
-      OPENCODE_SERVER_PASSWORD: "${OPENCODE_SERVER_PASSWORD}"
+      OPENCODE_PASSWORD: "${OPENCODE_PASSWORD}"
     volumes:
       - "${OPENCODE_WORKDIR:-$PWD}:/workdir"
       - ./tools:/usr/local/bin/tools:ro
       - ./config:/opencode_config/opencode
       - ./data:/opencode_data/opencode
       - ./opencode.local:/etc/opencode:ro
-

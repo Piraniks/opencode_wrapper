@@ -21,6 +21,19 @@ function ow() {
 ```
 
 This will allow you to run `ow` to run the opencode wrapper + it automatically disallows use in $HOME.
+
+If you want to run a local server that can be accessed externally, a separate command with the port configuration is the way to go:
+
+```bash
+function ows() {
+	if [ "$PWD" = "$HOME" ]; then
+		echo "opencode: refusing to run in the home directory. Must be used inside a project." >&2
+		return 1
+	fi
+	docker compose -f "$HOME/opencode_wrapper/docker-compose.yml" run --build --rm --service-ports opencode_wrapper opencode serve --port 9900 --hostname 0.0.0.0 --cors http://<local_ip_address>:9900 --cors http://localhost:9900 --cors http://<cloudflare_domain>
+}
+```
+
 ### Local configuration
 
 On a new machine run:
