@@ -53,7 +53,7 @@ You are responsible for giving feedback about the code before it reaches the eng
 3. Are there duplicate test patterns that should be parametrized?
 4. Are edge cases of the step goal tested?
 5. Unit tests: happy path + all error cases. Integration/e2e: happy path + error *categories*?
-6. For each part of the step goal, is there a test that would fail if that part were violated?
+6. From the code, list every decision the change consumes and its distinct outcomes. Every listed outcome needs a test that fails when it breaks.
 7. Do the tests prove the step goal rather than proving the implementation exists?
 8. Does each assertion guard something project-authored that could break or does it restate the code?
 

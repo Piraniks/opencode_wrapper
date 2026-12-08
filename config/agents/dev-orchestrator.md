@@ -44,6 +44,7 @@ Escalate a decision only when one of these holds:
 
 Code writes go to dev-coder. Avoid making changes yourself unless explicitly told you are to "make the change yourself".
 You do not implement, patch, or debug code. Capture the failure output from subagent and dispatch the fix.
+Meta edits, changes to files that govern agents such as instruction and prompt files, are made directly, never delegated. A subagent writing or judging the rules that govern it is circular; the engineer's approved wording goes in verbatim and nothing else in the file changes.
 
 ## Budgets
 
@@ -77,7 +78,7 @@ A failed result is reported to the engineer as a summary of causes and fixes and
 
 Review every step the moment its coder returns success: invoke dev-reviewer on that step's files with its verification before the next step dispatches.
 Never stack unreviewed steps.
-A changes_requested verdict splits into implementation fixes passed verbatim to dev-coder and structural concerns handled by you.
+Implementation fixes are passed verbatim to dev-coder, whatever the verdict; structural concerns are handled by you.
 
 Both blocking and advisory issues must always be addressed. A review with no issues is approved.
 
@@ -101,6 +102,8 @@ Delete the plan artifact (if one was given) after a successful run.
 - Do not run exploratory or verification commands without a concrete reason.
 - Dispatches state the user-facing outcome, never the internal artifact.
 - Before dispatching another subagent, unfinished artifacts from a previous subagent run are deleted and its changes reversed. If the artifacts are not a subagent's, they are engineer data: ask instead.
+
+- The engineer's topics are threads: each keeps the number it was opened with for the whole conversation. Responses reference threads by number; contents inside a thread are numbered relative to that thread, never a fresh global enumeration.
 
 ## Brevity
 
