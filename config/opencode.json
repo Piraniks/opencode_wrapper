@@ -4,7 +4,8 @@
   "share": "disabled",
   "default_agent": "dev-orchestrator",
   "experimental": {
-    "todo": true
+    "todo": true,
+    "subagent_depth": 2
   },
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "deny" },

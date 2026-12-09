@@ -30,8 +30,13 @@ function ows() {
 		echo "opencode: refusing to run in the home directory. Must be used inside a project." >&2
 		return 1
 	fi
-	docker compose -f "$HOME/opencode_wrapper/docker-compose.yml" run --build --rm --service-ports opencode_wrapper opencode serve --port 9900 --hostname 0.0.0.0 --cors http://<local_ip_address>:9900 --cors http://localhost:9900 --cors http://<cloudflare_domain>
+	docker compose -f "$HOME/opencode_wrapper/docker-compose.yml" run --build --rm --service-ports opencode_wrapper opencode serve --port 9900 --hostname 0.0.0.0 --cors http://<local_static_ip_address>:9900 --cors http://<cloudflare_domain>
 }
+```
+
+Then to connect through the server and for the sessions to be sinchronized, add also a simple alias:
+```bash
+owc='http://<local_static_ip_address>:9900'
 ```
 
 ### Local configuration
